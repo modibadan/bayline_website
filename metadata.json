@@ -1,0 +1,6 @@
+{
+  "name": "BayLine — Ride-Hailing & Minibus Taxi Platform",
+  "description": "Fast, safe, and affordable private rides and verified local minibus taxis across Polokwane and South Africa. Transparent ZAR pricing, live tracking, and built-in passenger safety.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
