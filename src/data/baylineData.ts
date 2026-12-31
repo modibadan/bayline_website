@@ -118,6 +118,7 @@ export const SA_LANDMARKS: Landmark[] = [
   // Polokwane & Limpopo
   { name: 'Polokwane CBD', area: 'City Centre', city: 'polokwane', cityLabel: 'Polokwane', lat: -23.9045, lng: 29.4689 },
   { name: 'Mall of the North', area: 'Bendor', city: 'polokwane', cityLabel: 'Polokwane', lat: -23.8768, lng: 29.4926 },
+  { name: 'Bendor', area: 'Polokwane East', city: 'polokwane', cityLabel: 'Polokwane', lat: -23.8842, lng: 29.4865 },
   { name: 'Seshego Zone 1', area: 'Seshego', city: 'polokwane', cityLabel: 'Polokwane', lat: -23.8482, lng: 29.3834 },
   { name: 'University of Limpopo', area: 'Mankweng / Turfloop', city: 'polokwane', cityLabel: 'Polokwane', lat: -23.8886, lng: 29.7385 },
   { name: 'Peter Mokaba Stadium', area: 'Magna Via', city: 'polokwane', cityLabel: 'Polokwane', lat: -23.9248, lng: 29.4683 },
