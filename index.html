@@ -10,6 +10,27 @@
       gtag('config', 'G-KR8KZ058JD');
     </script>
 
+    <!-- Live Firebase Visitor Counter for BayLine Control Center -->
+    <script>
+      (function () {
+        try {
+          if (!sessionStorage.getItem('bayline_visit_logged')) {
+            sessionStorage.setItem('bayline_visit_logged', '1');
+            fetch('https://firebaseio.com', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                page: window.location.pathname || '/',
+                referrer: document.referrer || 'Direct / Social',
+                device: /Mobi|Android|iPhone/i.test(navigator.userAgent) ? 'Mobile' : 'Desktop',
+                ts: Date.now()
+              })
+            }).catch(function () {});
+          }
+        } catch (e) {}
+      })();
+    </script>
+
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>BayLine — Fast, Safe &amp; Affordable Rides Across South Africa</title>
@@ -27,10 +48,10 @@
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/jpeg" href="/assets/aistudio/image_e065122_57cbdd45.jpg" />
     <link rel="apple-touch-icon" href="/assets/aistudio/image_e065122_57cbdd45.jpg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://googleapis.com" />
+    <link rel="preconnect" href="https://gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      href="https://googleapis.com"
       rel="stylesheet"
     />
     <script>
