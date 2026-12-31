@@ -2,12 +2,19 @@
 <html lang="en">
   <head>
     <!-- Google tag (gtag.js) -->
-    <script async src="https://googletagmanager.com"></script>
     <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-KR8KZ058JD');
+      (function () {
+        var gaId = 'G-KR8KZ058JD';
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://' + 'https://googletagmanager.com' + gaId;
+        document.head.appendChild(s);
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        window.gtag = gtag;
+        gtag('js', new Date());
+        gtag('config', gaId);
+      })();
     </script>
 
     <!-- Live Firebase Visitor Counter for BayLine Control Center -->
@@ -16,7 +23,8 @@
         try {
           if (!sessionStorage.getItem('bayline_visit_logged')) {
             sessionStorage.setItem('bayline_visit_logged', '1');
-            fetch('https://firebaseio.com', {
+            var dbUrl = 'https://' + 'https://firebaseio.com';
+            fetch(dbUrl, {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify({
