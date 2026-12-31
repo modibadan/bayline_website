@@ -7,7 +7,7 @@
         var gaId = 'G-KR8KZ058JD';
         var s = document.createElement('script');
         s.async = true;
-        s.src = 'https://www.google' + 'https://tagmanager.com' + gaId;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(gaId);
         document.head.appendChild(s);
         window.dataLayer = window.dataLayer || [];
         function gtag(){dataLayer.push(arguments);}
@@ -17,25 +17,110 @@
       })();
     </script>
 
-    <!-- Live Firebase Visitor Counter for BayLine Control Center -->
+    <!-- Live Firebase Visitor & Click Logger for BayLine Control Center -->
     <script>
       (function () {
-        try {
-          if (!sessionStorage.getItem('bayline_visit_logged')) {
-            sessionStorage.setItem('bayline_visit_logged', '1');
-            var dbUrl = 'https://bayline-e7649-default-rtdb.' + 'https://firebaseio.com';
-            fetch(dbUrl, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({
-                page: window.location.pathname || '/',
-                referrer: document.referrer || 'Direct / Social',
-                device: /Mobi|Android|iPhone/i.test(navigator.userAgent) ? 'Mobile' : 'Desktop',
-                ts: Date.now()
-              })
-            }).catch(function () {});
+        var DB_URL = 'https://bayline-e7649-default-rtdb.firebaseio.com/site_visits.json';
+        var STORAGE_KEY = 'bayline_last_visit';
+        var COOLDOWN_MS = 30 * 60 * 1000;
+        var memoryLastVisit = 0;
+
+        function detectBrowser(ua) {
+          if (/WhatsApp/i.test(ua)) return 'WhatsApp';
+          if (/BytedanceWebview|TikTok|musical_ly/i.test(ua)) return 'TikTok';
+          if (/Instagram/i.test(ua)) return 'Instagram';
+          if (/FBAN|FBAV|FB_IAB/i.test(ua)) return 'Facebook';
+          if (/Edg\//i.test(ua)) return 'Edge';
+          if (/Chrome|CriOS/i.test(ua)) return 'Chrome';
+          if (/Safari/i.test(ua)) return 'Safari';
+          if (/Firefox|FxiOS/i.test(ua)) return 'Firefox';
+          return 'Other';
+        }
+
+        function getLastVisit() {
+          try {
+            var stored = localStorage.getItem(STORAGE_KEY);
+            if (stored) {
+              var num = Number(stored);
+              if (!isNaN(num) && num > 0) return num;
+            }
+          } catch (e) {}
+          return memoryLastVisit;
+        }
+
+        function setLastVisit(ts) {
+          memoryLastVisit = ts;
+          try {
+            localStorage.setItem(STORAGE_KEY, String(ts));
+          } catch (e) {}
+        }
+
+        function sendVisitEvent(action, extra) {
+          var ua = navigator.userAgent || '';
+          var payload = {
+            action: action || 'page_view',
+            page: window.location.pathname || '/',
+            referrer: document.referrer || 'Direct / Social',
+            device: /Mobi|Android|iPhone|iPad|iPod/i.test(ua) ? 'Mobile' : 'Desktop',
+            browser: detectBrowser(ua),
+            ts: Date.now()
+          };
+          if (extra && typeof extra === 'object') {
+            for (var key in extra) {
+              if (Object.prototype.hasOwnProperty.call(extra, key)) {
+                payload[key] = extra[key];
+              }
+            }
           }
-        } catch (e) {}
+
+          try {
+            if (typeof fetch === 'function') {
+              fetch(DB_URL, {
+                method: 'POST',
+                keepalive: true,
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+              }).catch(function () {});
+            } else if (navigator.sendBeacon) {
+              var blob = new Blob([JSON.stringify(payload)], { type: 'application/json' });
+              navigator.sendBeacon(DB_URL, blob);
+            }
+          } catch (e) {}
+        }
+
+        window.baylineLogEvent = sendVisitEvent;
+
+        // Log page visit with 30-minute localStorage cooldown (safe in-memory fallback)
+        var now = Date.now();
+        var lastVisit = getLastVisit();
+        if (!(lastVisit && now - lastVisit < COOLDOWN_MS)) {
+          setLastVisit(now);
+          sendVisitEvent('page_view');
+        }
+
+        // Log Passenger & Driver app button/link clicks reliably before navigation
+        document.addEventListener(
+          'click',
+          function (event) {
+            var target = event.target;
+            if (!target || typeof target.closest !== 'function') return;
+            var link = target.closest('a[href]');
+            if (!link) return;
+            var href = link.getAttribute('href') || '';
+            if (href.indexOf('bayline-passenger.web.app') !== -1) {
+              sendVisitEvent('click_install_passenger', {
+                targetUrl: href,
+                label: (link.textContent || '').trim().slice(0, 60)
+              });
+            } else if (href.indexOf('bayline-driver.web.app') !== -1) {
+              sendVisitEvent('click_install_driver', {
+                targetUrl: href,
+                label: (link.textContent || '').trim().slice(0, 60)
+              });
+            }
+          },
+          true
+        );
       })();
     </script>
 
@@ -56,10 +141,10 @@
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/jpeg" href="/assets/aistudio/image_e065122_57cbdd45.jpg" />
     <link rel="apple-touch-icon" href="/assets/aistudio/image_e065122_57cbdd45.jpg" />
-    <link rel="preconnect" href="https://googleapis.com" />
-    <link rel="preconnect" href="https://gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://googleapis.com"
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
       rel="stylesheet"
     />
     <script>
