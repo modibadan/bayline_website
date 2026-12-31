@@ -188,7 +188,13 @@ export function FaqAndFooter({ onOpenLegal }: FaqAndFooterProps) {
           </div>
 
           <div className="mt-12 pt-8 border-t border-gray-200 dark:border-gray-800 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-gray-500 dark:text-gray-400">
-            <p>© {new Date().getFullYear()} BayLine South Africa (Pty) Ltd. All rights reserved.</p>
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+              <p>© {new Date().getFullYear()} BayLine South Africa (Pty) Ltd. All rights reserved.</p>
+              <span aria-hidden="true" className="hidden sm:inline text-gray-300 dark:text-gray-700">|</span>
+              <span className="font-mono text-[11px] text-gray-400 dark:text-gray-500">
+                v1.1 • Polokwane &amp; South Africa
+              </span>
+            </div>
             <div className="flex items-center gap-5">
               <button
                 type="button"
