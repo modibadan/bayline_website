@@ -7,7 +7,7 @@
         var gaId = 'G-KR8KZ058JD';
         var s = document.createElement('script');
         s.async = true;
-        s.src = 'https://' + 'https://googletagmanager.com' + gaId;
+        s.src = 'https://www.google' + 'https://tagmanager.com' + gaId;
         document.head.appendChild(s);
         window.dataLayer = window.dataLayer || [];
         function gtag(){dataLayer.push(arguments);}
@@ -23,7 +23,7 @@
         try {
           if (!sessionStorage.getItem('bayline_visit_logged')) {
             sessionStorage.setItem('bayline_visit_logged', '1');
-            var dbUrl = 'https://' + 'https://firebaseio.com';
+            var dbUrl = 'https://bayline-e7649-default-rtdb.' + 'https://firebaseio.com';
             fetch(dbUrl, {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
