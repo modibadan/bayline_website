@@ -101,7 +101,7 @@ export function BusinessStudentSection({
                 </div>
                 <div>
                   <h3 className="font-display text-xl sm:text-2xl font-bold text-gray-900 dark:text-white leading-snug">
-                    University of Limpopo (Turfloop) &amp; Student Commutes
+                    South African Universities &amp; Student Commutes
                   </h3>
                 </div>
               </div>
@@ -272,7 +272,7 @@ export function BusinessStudentSection({
                   <ArrowRight className="h-4 w-4" />
                 </a>
                 <a
-                  href="mailto:support@bayline.co.za?subject=Corporate%20%26%20Staff%20Transport%20Enquiry"
+                  href="mailto:baylinesa.support@gmail.com?subject=Corporate%20%26%20Staff%20Transport%20Enquiry"
                   className="h-11 px-4 rounded-lg border border-gray-300 dark:border-gray-600 text-gray-900 dark:text-white hover:border-[#10B981] hover:text-[#059669] dark:hover:text-[#10B981] text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#10B981]"
                 >
                   <Mail className="h-4 w-4" />

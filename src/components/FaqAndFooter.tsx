@@ -164,10 +164,10 @@ export function FaqAndFooter({ onOpenLegal }: FaqAndFooterProps) {
                 <li className="flex items-start gap-2.5">
                   <Mail className="h-4 w-4 text-[#10B981] shrink-0 mt-0.5" />
                   <a
-                    href="mailto:support@bayline.co.za"
+                    href="mailto:baylinesa.support@gmail.com"
                     className="hover:text-[#10B981] transition-colors"
                   >
-                    support@bayline.co.za
+                    baylinesa.support@gmail.com
                   </a>
                 </li>
                 <li className="flex items-start gap-2.5">

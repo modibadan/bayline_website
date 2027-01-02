@@ -663,7 +663,13 @@ export function LegalModal({ doc, onClose }: LegalModalProps) {
                   4. Your POPIA Rights
                 </h3>
                 <p>
-                  You may request access to, correction of, or deletion of your personal data at any time by contacting our Information Officer at <span className="font-mono text-gray-800 dark:text-gray-200">support@bayline.co.za</span>.
+                  You may request access to, correction of, or deletion of your personal data at any time by contacting our Information Officer at{' '}
+                  <a
+                    href="mailto:baylinesa.support@gmail.com"
+                    className="font-mono text-[#059669] dark:text-[#10B981] hover:underline"
+                  >
+                    baylinesa.support@gmail.com
+                  </a>.
                 </p>
               </div>
             </>

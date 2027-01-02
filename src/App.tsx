@@ -10,7 +10,6 @@ import { Navbar } from './components/Navbar';
 import { OurFleetAndApp } from './components/OurFleetAndApp';
 import { PwaInstallGuide } from './components/PwaInstallGuide';
 import { SafetySection } from './components/SafetySection';
-import { TurfloopShowcase } from './components/TurfloopShowcase';
 import { CITIES, type CityId, type RideTypeId } from './data/baylineData';
 
 export default function App() {
@@ -79,8 +78,6 @@ export default function App() {
           onDropoffChange={setDropoff}
           onRideTypeChange={setRideType}
         />
-
-        <TurfloopShowcase />
 
         <HowItWorks cityLabel={activeCityLabel} pickup={pickup} dropoff={dropoff} />
 
