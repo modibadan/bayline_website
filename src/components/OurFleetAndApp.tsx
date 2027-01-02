@@ -55,7 +55,6 @@ export function OurFleetAndApp({ selectedRideId, onSelectRide }: OurFleetAndAppP
       className="py-20 lg:py-24 bg-white dark:bg-[#111827] border-b border-gray-200 dark:border-gray-800 transition-colors"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 lg:mb-14">
           <div className="max-w-2xl">
             <p className="text-sm font-semibold text-[#059669] dark:text-[#10B981] mb-2">
@@ -73,7 +72,6 @@ export function OurFleetAndApp({ selectedRideId, onSelectRide }: OurFleetAndAppP
           </p>
         </div>
 
-        {/* 3 Branded Vehicle Cards */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-7 items-stretch">
           {RIDE_OPTIONS.map((option) => {
             const isSelected = selectedRideId === option.id;
@@ -160,7 +158,6 @@ export function OurFleetAndApp({ selectedRideId, onSelectRide }: OurFleetAndAppP
           })}
         </div>
 
-        {/* More About the BayLine App */}
         <div className="mt-14 lg:mt-16 rounded-2xl bg-[#111827] dark:bg-[#0D1321] border border-gray-800 p-7 sm:p-10 text-white">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-8 pb-8 border-b border-gray-800">
             <div className="flex flex-col sm:flex-row sm:items-center gap-6 max-w-3xl">

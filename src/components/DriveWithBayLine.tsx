@@ -1,95 +1,67 @@
-import { useState } from 'react';
-import { ArrowRight, Check, UserCheck } from 'lucide-react';
+import { ArrowRight, Check } from 'lucide-react';
 import { DRIVER_PORTAL_URL, IMAGES } from '../data/baylineData';
 
-const DRIVER_BENEFITS = [
-  {
-    title: 'Keep more of every fare',
-    description:
-      'Low, transparent platform commission with weekly direct payouts to any South African bank account.',
-  },
-  {
-    title: 'Drive on your own schedule',
-    description:
-      'Go online for peak morning commutes, airport drops, weekend events, or evening shifts in your Hatchback, Sedan, or SUV 6-Seater.',
-  },
-  {
-    title: 'Register documents online',
-    description:
-      'Submit your SA Driver’s License, PrDP, vehicle license disk, and roadworthy certificate right from your phone.',
-  },
+const BENEFITS = [
+  'Set your own hours across Polokwane, Johannesburg & Cape Town',
+  'Keep more of every fare with transparent, low commissions',
+  'Fast online document upload (License, PrDP & vehicle disk)',
+  'Qualifying Hatchback, Sedan, and SUV 6-Seater vehicles welcome',
 ];
 
 export function DriveWithBayLine() {
-  const [imgFailed, setImgFailed] = useState(false);
-
   return (
     <section
       id="drive-with-bayline"
-      className="py-20 lg:py-24 bg-white dark:bg-[#111827] border-b border-gray-100 dark:border-gray-800 transition-colors"
+      className="py-20 lg:py-24 bg-white dark:bg-[#111827] border-b border-gray-200 dark:border-gray-800 transition-colors"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="rounded-3xl border border-gray-200 dark:border-gray-800 bg-gray-50 dark:bg-[#1F2937] overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch">
-          <div className="lg:col-span-7 p-8 sm:p-10 lg:p-12 flex flex-col justify-center">
-            <p className="text-sm font-semibold text-[#059669] dark:text-[#10B981] mb-2">
-              Drive with BayLine
-            </p>
-            <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-gray-900 dark:text-white max-w-xl">
-              Own a Hatchback, Sedan, or SUV 6-Seater? Earn on your terms.
-            </h2>
-            <p className="text-base text-gray-600 dark:text-gray-300 mt-4 leading-relaxed max-w-xl">
-              Join local drivers across Polokwane, Johannesburg, Cape Town, and Limpopo connecting directly with verified passengers — without unfair surge penalties or complicated office queues.
-            </p>
-
-            <ul className="mt-8 space-y-4">
-              {DRIVER_BENEFITS.map((benefit) => (
-                <li key={benefit.title} className="flex items-start gap-3">
-                  <span className="h-6 w-6 rounded-full bg-[#10B981]/15 text-[#059669] dark:text-[#10B981] flex items-center justify-center shrink-0 mt-0.5">
-                    <Check className="h-3.5 w-3.5" />
-                  </span>
-                  <div>
-                    <p className="text-sm font-semibold text-gray-900 dark:text-white">
-                      {benefit.title}
-                    </p>
-                    <p className="text-sm text-gray-600 dark:text-gray-400 mt-0.5 leading-relaxed">
-                      {benefit.description}
-                    </p>
-                  </div>
-                </li>
-              ))}
-            </ul>
-
-            <div className="mt-9 flex flex-wrap items-center gap-5">
-              <a
-                href={DRIVER_PORTAL_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="h-12 px-6 rounded-lg bg-[#10B981] hover:bg-[#059669] text-sm font-semibold text-white inline-flex items-center gap-2 transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#10B981] focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#1F2937]"
-              >
-                Start Driving
-                <ArrowRight className="h-4 w-4" />
-              </a>
-              <span className="text-xs text-gray-500 dark:text-gray-400">
-                Requires valid SA License, PrDP &amp; vehicle disk
-              </span>
-            </div>
-          </div>
-
-          <div className="lg:col-span-5 relative min-h-[300px] lg:min-h-full bg-gray-200 dark:bg-gray-800">
-            {!imgFailed ? (
+        <div className="rounded-3xl bg-gray-50 dark:bg-[#1F2937] border border-gray-200 dark:border-gray-700/80 overflow-hidden">
+          <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
+            <div className="lg:col-span-5 relative bg-gray-200 dark:bg-gray-800 min-h-[300px]">
               <img
                 src={IMAGES.driver}
-                alt="Smiling South African BayLine driver standing beside his clean modern sedan"
-                referrerPolicy="no-referrer"
-                onError={() => setImgFailed(true)}
+                alt="Friendly verified BayLine driver standing beside a clean car in South Africa"
                 className="w-full h-full object-cover object-top"
               />
-            ) : (
-              <div className="w-full h-full bg-gradient-to-br from-emerald-900 to-[#111827] flex flex-col items-center justify-center gap-3 text-white p-8 text-center">
-                <UserCheck className="h-10 w-10 text-[#10B981]" />
-                <p className="font-display text-lg font-bold">BayLine Driver Partners</p>
+            </div>
+
+            <div className="lg:col-span-7 p-8 sm:p-10 lg:p-14 flex flex-col justify-center space-y-6">
+              <div>
+                <p className="text-sm font-semibold text-[#059669] dark:text-[#10B981] mb-2">
+                  Drive with BayLine
+                </p>
+                <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-gray-900 dark:text-white">
+                  Earn on your own schedule with your car.
+                </h2>
+                <p className="text-base text-gray-600 dark:text-gray-300 mt-3 leading-relaxed max-w-xl">
+                  We invite reliable Hatchback, Sedan, and SUV 6-Seater owners across South Africa to join BayLine, keep more of their fares, and register documents online in minutes.
+                </p>
               </div>
-            )}
+
+              <ul className="space-y-3 text-sm sm:text-base text-gray-700 dark:text-gray-200">
+                {BENEFITS.map((benefit) => (
+                  <li key={benefit} className="flex items-start gap-2.5">
+                    <Check className="h-4 w-4 text-[#10B981] shrink-0 mt-1" />
+                    <span>{benefit}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <div className="flex flex-col sm:flex-row sm:items-center gap-4 pt-2">
+                <a
+                  href={DRIVER_PORTAL_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="h-12 px-6 rounded-lg bg-[#10B981] hover:bg-[#059669] text-white text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors whitespace-nowrap"
+                >
+                  Start Driving
+                  <ArrowRight className="h-4 w-4" />
+                </a>
+                <p className="text-xs text-gray-500 dark:text-gray-400">
+                  Online approval via the BayLine Driver Portal
+                </p>
+              </div>
+            </div>
           </div>
         </div>
       </div>

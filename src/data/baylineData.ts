@@ -225,19 +225,14 @@ export const RIDE_OPTIONS: RideOption[] = [
 ];
 
 export const POPULAR_CITY_ROUTES: PopularRoute[] = [
-  // Polokwane
   { id: 'plk-cbd-mall-north', city: 'polokwane', cityLabel: 'Polokwane', from: 'Polokwane CBD', to: 'Mall of the North' },
   { id: 'plk-cbd-seshego', city: 'polokwane', cityLabel: 'Polokwane', from: 'Polokwane CBD', to: 'Seshego Zone 1' },
   { id: 'plk-cbd-airport', city: 'polokwane', cityLabel: 'Polokwane', from: 'Polokwane CBD', to: 'Polokwane International Airport' },
   { id: 'plk-cbd-turfloop', city: 'polokwane', cityLabel: 'Polokwane', from: 'Polokwane CBD', to: 'University of Limpopo' },
-
-  // Johannesburg
   { id: 'jhb-sandton-ortambo', city: 'johannesburg', cityLabel: 'Johannesburg', from: 'Sandton City', to: 'OR Tambo International Airport' },
   { id: 'jhb-cbd-soweto', city: 'johannesburg', cityLabel: 'Johannesburg', from: 'Johannesburg CBD', to: 'Soweto (Maponya Mall)' },
   { id: 'jhb-rosebank-midrand', city: 'johannesburg', cityLabel: 'Johannesburg', from: 'Rosebank Mall', to: 'Midrand (Mall of Africa)' },
   { id: 'jhb-cbd-sandton', city: 'johannesburg', cityLabel: 'Johannesburg', from: 'Johannesburg CBD', to: 'Sandton City' },
-
-  // Cape Town
   { id: 'cpt-cbd-airport', city: 'cape-town', cityLabel: 'Cape Town', from: 'Cape Town CBD', to: 'Cape Town International Airport' },
   { id: 'cpt-cbd-waterfront', city: 'cape-town', cityLabel: 'Cape Town', from: 'Cape Town CBD', to: 'V&A Waterfront' },
   { id: 'cpt-cbd-bellville', city: 'cape-town', cityLabel: 'Cape Town', from: 'Cape Town CBD', to: 'Bellville Interchange' },

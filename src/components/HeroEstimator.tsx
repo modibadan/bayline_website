@@ -82,7 +82,6 @@ export function HeroEstimator({
       id="top"
       className="relative overflow-hidden bg-[#111827] text-white"
     >
-      {/* Background image with measured scrim for WCAG AA+ readability */}
       <div className="absolute inset-0">
         {!heroImgFailed ? (
           <img
@@ -109,7 +108,6 @@ export function HeroEstimator({
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-14 sm:pt-24 sm:pb-20 lg:pt-28 lg:pb-24">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          {/* Left column: Value Proposition */}
           <div className="lg:col-span-7 space-y-6">
             <div className="space-y-2">
               <p className="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-amber-200/95">
@@ -170,7 +168,6 @@ export function HeroEstimator({
             </div>
           </div>
 
-          {/* Right column: Interactive Quick Fare Estimator */}
           <div className="lg:col-span-5">
             <div className="bg-white dark:bg-[#1F2937] text-gray-900 dark:text-gray-100 rounded-2xl border border-gray-200 dark:border-gray-700 shadow-2xl shadow-black/25 p-5 sm:p-6">
               <div className="flex items-baseline justify-between gap-4 mb-4">
@@ -187,7 +184,6 @@ export function HeroEstimator({
                 </span>
               </div>
 
-              {/* City switcher tabs */}
               <div
                 role="tablist"
                 aria-label="Select South African city"
@@ -215,7 +211,6 @@ export function HeroEstimator({
               </div>
 
               <div className="relative space-y-3">
-                {/* Pickup input */}
                 <div className="relative">
                   <label
                     htmlFor="pickup-input"
@@ -269,7 +264,6 @@ export function HeroEstimator({
                   )}
                 </div>
 
-                {/* Drop-off input */}
                 <div className="relative">
                   <div className="flex items-center justify-between mb-1">
                     <label
@@ -334,7 +328,6 @@ export function HeroEstimator({
                 </div>
               </div>
 
-              {/* Ride Type segmented selector */}
               <div className="mt-4">
                 <p className="text-xs font-medium text-gray-600 dark:text-gray-300 mb-1.5">
                   Choose ride type
@@ -366,7 +359,6 @@ export function HeroEstimator({
                 </div>
               </div>
 
-              {/* Instant ZAR Fare Display */}
               <div className="mt-5 pt-4 border-t border-gray-200 dark:border-gray-700">
                 <div className="flex items-end justify-between gap-4">
                   <div>

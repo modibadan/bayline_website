@@ -84,12 +84,11 @@ export function BusinessStudentSection({
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
-          {/* University of Limpopo & Student Commutes */}
           <article className="flex flex-col rounded-2xl bg-white dark:bg-[#1F2937] border border-gray-200 dark:border-gray-700/80 overflow-hidden">
             <div className="aspect-[16/10] w-full overflow-hidden bg-gray-200 dark:bg-gray-800">
               <img
                 src="/assets/aistudio/ad8f38c6-0797-4344-8922-65eaad0d6a0f_f5617faa.jpg"
-                alt="Students walking past a white green-striped SUV at the University of Limpopo entrance gate"
+                alt="Students walking past a white green-striped SUV at a South African university entrance gate"
                 className="w-full h-full object-cover object-[center_28%] transition-transform duration-300 hover:scale-[1.02]"
               />
             </div>
@@ -180,7 +179,6 @@ export function BusinessStudentSection({
             </div>
           </article>
 
-          {/* Corporate & Staff Transport */}
           <article className="flex flex-col rounded-2xl bg-white dark:bg-[#1F2937] border border-gray-200 dark:border-gray-700/80 overflow-hidden">
             <div className="aspect-[16/10] w-full overflow-hidden bg-[#131B26]">
               <img
