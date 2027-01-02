@@ -1,6 +1,6 @@
 {
   "hosting": {
-    "site": "bayline-web",
+    "site": "baylinesa",
     "public": "dist",
     "ignore": [
       "firebase.json",
